@@ -1,5 +1,8 @@
-Welcome to the selenide wiki!
+# Welcome to the selenide wiki!
 
-## TOC
+## Chapters
+* Selenide API
+  * Screenshots
+  * Ajax
 * [[Project structure|Project-structure]]
 * [[Build script|Build-script]]
