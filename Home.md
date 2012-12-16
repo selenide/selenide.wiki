@@ -1,6 +1,7 @@
 # Welcome to the selenide wiki!
 
 ## Chapters
+* [[Quick Start|Quick-Start]]
 * Selenide API
   * Screenshots
   * Ajax
