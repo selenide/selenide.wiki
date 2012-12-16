@@ -6,7 +6,7 @@ For Maven, Ivy, Gradle etc., users: add the following dependency to your project
 
     <dependency org="com.codeborne" name="selenide" revision="1.8"/>
 
-Import the following methods and let's start!
+Import the following methods:
 
     import static com.codeborne.selenide.Navigation.*
     import static com.codeborne.selenide.DOM.*
