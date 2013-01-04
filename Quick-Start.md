@@ -21,4 +21,4 @@ And start writing UI Tests!
       waitUntil("#username", hasText("Hello, Johny!"));
     }
 
-You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide_1_8/test/ee/uitest/HangmanSpec.java).
+You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide_1_9/test/ee/uitest/HangmanSpec.java).
