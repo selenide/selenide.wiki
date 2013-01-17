@@ -169,3 +169,7 @@ For JUnit users it's even more simpler:
       @Rule // automatically takes screenshot of every failed test
       public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
     }
+
+Like it?
+
+So, <a href="https://github.com/codeborne/selenide/wiki/Quick-Start">let's start writing concise UI Tests</a>!
