@@ -48,7 +48,7 @@ For JUnit users it's even more simpler:
 
 ### Selenide:
     WebElement customer = $("#customerContainer"); 
-or
+or a longer conservative option:
 
     WebElement customer = $(By.id("customerContainer"));
 
@@ -59,3 +59,32 @@ or
 ### Selenide:
     WebElement customer = $(byText("Customer profile")); 
 
+# 6. Assert that element has a correct text
+### Selenium WebDriver:
+    assertEquals("Customer profile", driver.findElement(By.id("customerContainer")).getText());
+
+### Selenide:
+    $("#customerContainer").shouldHave(text("Customer profile"));
+
+# 7. Assert that element has a correct CSS class
+### Selenium WebDriver:
+    assertTrue(driver.findElement(By.id("customerContainer")).getAttribute("class").indexOf("errorField") > -1);
+
+### Selenide:
+    $("#customerContainer").shouldHave(cssClass("errorField"));
+
+# 8. Assert that element text matches a regular expression
+### Selenium WebDriver:
+    WebElement element = driver.findElement(By.id("customerContainer"));
+    assertTrue(Pattern.compile(".*profile.*", DOTALL).matcher(element.getText()).matches());
+
+### Selenide:
+    $("#customerContainer").should(matchText("profile"));
+
+# 9. Assert that element does not exist
+### Selenium WebDriver:
+    WebElement element = driver.findElement(By.id("customerContainer"));
+    assertTrue(Pattern.compile(".*profile.*", DOTALL).matcher(element.getText()).matches());
+
+### Selenide:
+    $("#customerContainer").should(matchText("profile"));
