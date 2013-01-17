@@ -65,7 +65,8 @@ or a longer conservative option:
 
 ### Selenide:
     $("TEXTAREA").shouldHave(value("John"));
-    // automatically waits until element gets visible AND gets expected value. Default timeout is 4 seconds.
+This command automatically waits until element gets visible AND gets expected value.
+Default timeout is 4 seconds and it's configurable.
 
 # 6. Assert that element has a correct CSS class
 ### Selenium WebDriver:
