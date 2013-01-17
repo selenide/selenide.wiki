@@ -46,7 +46,8 @@ or a longer conservative option:
 ### Selenide:
     $("#customerContainer").shouldHave(text("Customer profile"));
 
-# 5. <a name="ajax-support">Ajax support</a> (waiting for some event to happen)
+<a name="ajax-support"></a>
+# 5. Ajax support (waiting for some event to happen)
 ### Selenium WebDriver (OMG!):
     FluentWait<By> fluentWait = new FluentWait<By>(By.tagName("TEXTAREA"));
     fluentWait.pollingEvery(100, TimeUnit.MILLISECONDS);
