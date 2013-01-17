@@ -2,6 +2,7 @@
 
 ## Chapters
 * [[Quick Start|Quick-Start]]
+* [[Selenide vs Selenium|Selenide-vs-Selenium]]
 * Selenide API
   * Screenshots
   * Ajax
