@@ -83,8 +83,43 @@ or a longer conservative option:
 
 # 9. Assert that element does not exist
 ### Selenium WebDriver:
-    WebElement element = driver.findElement(By.id("customerContainer"));
-    assertTrue(Pattern.compile(".*profile.*", DOTALL).matcher(element.getText()).matches());
+    try {
+      WebElement element = driver.findElement(By.id("customerContainer"));
+      fail("Element should not exist: " + element);
+    }
+    catch (WebDriverException itsOk) {}
 
 ### Selenide:
-    $("#customerContainer").should(matchText("profile"));
+    $("#customerContainer").shouldNot(exist);
+
+# 10. Click "Ok" in alert dialog
+### Selenium WebDriver:
+    try {
+      Alert alert = checkAlertMessage(expectedConfirmationText);
+      alert.accept();
+    } catch (UnsupportedOperationException alertIsNotSupportedInHtmlUnit) {
+      return;
+    }
+    Thread.sleep(200); // sometimes it will fail
+
+### Selenide:
+    confirm("Are you sure to delete your profile?");
+
+or
+    dismiss("Are you sure to delete your profile?");
+
+# 11. Ajax support (waiting for some event)
+### Selenium WebDriver:
+    try {
+      Alert alert = checkAlertMessage(expectedConfirmationText);
+      alert.accept();
+    } catch (UnsupportedOperationException alertIsNotSupportedInHtmlUnit) {
+      return;
+    }
+    Thread.sleep(200); // sometimes it will fail
+
+### Selenide:
+    confirm("Are you sure to delete your profile?");
+
+or
+    dismiss("Are you sure to delete your profile?");
