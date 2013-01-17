@@ -1,9 +1,11 @@
 This page brings an overview of how Selenide API is simpler and concise than Selenium WebDriver API.
 
 # Keynote
-Remember, this doesn't mean that Selenium WebDriver is "bad" - it just has lower-level API which is suitable for wider range of tasks. Selenide API is higher-level, but it was designed specifically for UI- and Acceptance testing. 
+Remember, this doesn't mean that Selenium WebDriver is "bad":
+* Selenium WebDriver just has lower-level API which is suitable for wider range of tasks. 
+* Selenide API is higher-level, but it was designed specifically for UI- and Acceptance testing. 
 
-So, let's compare how to do primitive actions with both libraries.
+So, let's compare how to do primitive actions with both libraries. Probably the most tasty feature is the  <a href="#ajax-support">Ajax support</a>.
 
 # 1. Create a browser
 ### Selenium WebDriver:
@@ -44,7 +46,7 @@ or a longer conservative option:
 ### Selenide:
     $("#customerContainer").shouldHave(text("Customer profile"));
 
-# 5. Ajax support (waiting for some event)
+# 5. <a name="ajax-support">Ajax support</a> (waiting for some event to happen)
 ### Selenium WebDriver (OMG!):
     FluentWait<By> fluentWait = new FluentWait<By>(By.tagName("TEXTAREA"));
     fluentWait.pollingEvery(100, TimeUnit.MILLISECONDS);
@@ -165,4 +167,3 @@ For JUnit users it's even more simpler:
       @Rule // automatically takes screenshot of every failed test
       public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
     }
-
