@@ -170,6 +170,5 @@ For JUnit users it's even more simpler:
       public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
     }
 
-Like it?
-
+# Like it?
 So, <a href="https://github.com/codeborne/selenide/wiki/Quick-Start">let's start writing concise UI Tests</a>!
