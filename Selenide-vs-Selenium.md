@@ -108,7 +108,7 @@ or a longer conservative option:
 
 # 11. Looking for Nth element
 ### Selenium WebDriver:
-    WebElement element = parent.findElements(By.tagName("li)).get(5);
+    WebElement element = driver.findElements(By.tagName("li)).get(5);
 
 ### Selenide:
     $("li", 5);
