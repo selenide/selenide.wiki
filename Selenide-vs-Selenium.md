@@ -14,8 +14,8 @@ So, let's compare how to do primitive actions with both libraries.
     WebDriver driver = new HtmlUnitDriver(desiredCapabilities);
 
 ### Selenide:
-    open("/my-application/login"); // Assuming that 
-    // And run java with -Dbrowser=htmlunit (or "chome" or "ie", default value is "firefox")
+    open("/my-application/login");
+    // And run tests with option -Dbrowser=htmlunit (or "chome" or "ie", default value is "firefox")
 
 # 2. Shutdown a browser
 ### Selenium WebDriver:
@@ -25,6 +25,37 @@ So, let's compare how to do primitive actions with both libraries.
 
 # 3. Take a screenshot
 ### Selenium WebDriver:
-    driver.close();
+    if (driver instanceof TakesScreenshot) {
+      File scrFile = ((TakesScreenshot) webdriver).getScreenshotAs(OutputType.FILE);
+      File targetFile = new File("c:\temp\" + fileName + ".png");
+      FileUtils.copyFile(scrFile, targetFile);
+    }
+
 ### Selenide:
-    // Do not care! Selenide closes the browser automatically.
+    takeScreenShot("my-test-case");
+
+For JUnit users it's even more simpler:
+
+    public class MyTest {
+      @Rule // automatically takes screenshot of every failed test
+      public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
+    }
+
+
+# 4. Find element by id
+### Selenium WebDriver:
+    WebElement customer = driver.findElement(By.id("customerContainer"));
+
+### Selenide:
+    WebElement customer = $("#customerContainer"); 
+or
+
+    WebElement customer = $(By.id("customerContainer"));
+
+# 5. Find element by text
+### Selenium WebDriver:
+   No way (except XPath)
+
+### Selenide:
+    WebElement customer = $(byText("Customer profile")); 
+
