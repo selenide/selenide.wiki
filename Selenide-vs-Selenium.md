@@ -19,30 +19,15 @@ So, let's compare how to do primitive actions with both libraries.
 
 # 2. Shutdown a browser
 ### Selenium WebDriver:
-    driver.close();
+    if (driver != null) {
+      driver.close();
+    }
+
 ### Selenide:
     // Do not care! Selenide closes the browser automatically.
 
-# 3. Take a screenshot
-### Selenium WebDriver:
-    if (driver instanceof TakesScreenshot) {
-      File scrFile = ((TakesScreenshot) webdriver).getScreenshotAs(OutputType.FILE);
-      File targetFile = new File("c:\temp\" + fileName + ".png");
-      FileUtils.copyFile(scrFile, targetFile);
-    }
 
-### Selenide:
-    takeScreenShot("my-test-case");
-
-For JUnit users it's even more simpler:
-
-    public class MyTest {
-      @Rule // automatically takes screenshot of every failed test
-      public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
-    }
-
-
-# 4. Find element by id
+# 3. Find element by id
 ### Selenium WebDriver:
     WebElement customer = driver.findElement(By.id("customerContainer"));
 
@@ -52,26 +37,47 @@ or a longer conservative option:
 
     WebElement customer = $(By.id("customerContainer"));
 
-# 5. Find element by text
-### Selenium WebDriver:
-   No way (except XPath)
-
-### Selenide:
-    WebElement customer = $(byText("Customer profile")); 
-
-# 6. Assert that element has a correct text
+# 4. Assert that element has a correct text
 ### Selenium WebDriver:
     assertEquals("Customer profile", driver.findElement(By.id("customerContainer")).getText());
 
 ### Selenide:
     $("#customerContainer").shouldHave(text("Customer profile"));
 
-# 7. Assert that element has a correct CSS class
+# 5. Ajax support (waiting for some event)
+### Selenium WebDriver (OMG!):
+    FluentWait<By> fluentWait = new FluentWait<By>(By.tagName("TEXTAREA"));
+    fluentWait.pollingEvery(100, TimeUnit.MILLISECONDS);
+    fluentWait.withTimeout(1000, TimeUnit.MILLISECONDS);
+    fluentWait.until(new Predicate<By>() {
+      public boolean apply(By by) {
+        try {
+          return browser.findElement(by).isDisplayed();
+        } catch (NoSuchElementException ex) {
+          return false;
+        }
+      }
+    });
+    assertEquals("John", browser.findElement(By.tagName("TEXTAREA")).getAttribute("value"));
+
+### Selenide:
+    $("TEXTAREA").shouldHave(value("John"));
+    // automatically waits until element gets visible AND gets expected value. Default timeout is 4 seconds.
+
+# 6. Assert that element has a correct CSS class
 ### Selenium WebDriver:
     assertTrue(driver.findElement(By.id("customerContainer")).getAttribute("class").indexOf("errorField") > -1);
 
 ### Selenide:
     $("#customerContainer").shouldHave(cssClass("errorField"));
+
+# 7. Find element by text
+### Selenium WebDriver:
+   No way (except XPath)
+
+### Selenide:
+    WebElement customer = $(byText("Customer profile")); 
+
 
 # 8. Assert that element text matches a regular expression
 ### Selenium WebDriver:
@@ -108,18 +114,39 @@ or a longer conservative option:
 or
     dismiss("Are you sure to delete your profile?");
 
-# 11. Ajax support (waiting for some event)
+
+# 11. Debugging info for elements
 ### Selenium WebDriver:
-    try {
-      Alert alert = checkAlertMessage(expectedConfirmationText);
-      alert.accept();
-    } catch (UnsupportedOperationException alertIsNotSupportedInHtmlUnit) {
-      return;
-    }
-    Thread.sleep(200); // sometimes it will fail
+    WebElement element = driver.findElement(By.id("customerContainer"));
+    System.out.println("tag: " + element.getTag());
+    System.out.println("text: " + element.getText());
+    System.out.println("id: " + element.getAttribute("id"));
+    System.out.println("name: " + element.getAttribute("name"));
+    System.out.println("class: " + element.getAttribute("class"));
+    System.out.println("value: " + element.getAttribute("value"));
+    System.out.println("visible: " + element.isDisplayed());
+    // etc. 
 
 ### Selenide:
-    confirm("Are you sure to delete your profile?");
+    System.out.println($("#customerContainer"));
+    // output looks like this: "<option value=livemail.ru checked=true selected:true>@livemail.ru</option>"
 
-or
-    dismiss("Are you sure to delete your profile?");
+
+# 12. Take a screenshot
+### Selenium WebDriver:
+    if (driver instanceof TakesScreenshot) {
+      File scrFile = ((TakesScreenshot) webdriver).getScreenshotAs(OutputType.FILE);
+      File targetFile = new File("c:\temp\" + fileName + ".png");
+      FileUtils.copyFile(scrFile, targetFile);
+    }
+
+### Selenide:
+    takeScreenShot("my-test-case");
+
+For JUnit users it's even more simpler:
+
+    public class MyTest {
+      @Rule // automatically takes screenshot of every failed test
+      public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
+    }
+
