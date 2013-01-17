@@ -98,7 +98,23 @@ or a longer conservative option:
 ### Selenide:
     $("#customerContainer").shouldNot(exist);
 
-# 10. Click "Ok" in alert dialog
+# 10. Looking for element inside parent element
+### Selenium WebDriver:
+    WebElement parent = driver.findElement(By.id("customerContainer"));
+    WebElement element = parent.findElement(By.className("user_name));
+
+### Selenide:
+    $("#customerContainer").find(".user_name");
+
+# 11. Looking for Nth element
+### Selenium WebDriver:
+    WebElement element = parent.findElements(By.tagName("li)).get(5);
+
+### Selenide:
+    $("li", 5);
+
+
+# 12. Click "Ok" in alert dialog
 ### Selenium WebDriver:
     try {
       Alert alert = checkAlertMessage(expectedConfirmationText);
@@ -110,12 +126,12 @@ or a longer conservative option:
 
 ### Selenide:
     confirm("Are you sure to delete your profile?");
-
 or
+
     dismiss("Are you sure to delete your profile?");
 
 
-# 11. Debugging info for elements
+# 13. Debugging info for elements
 ### Selenium WebDriver:
     WebElement element = driver.findElement(By.id("customerContainer"));
     System.out.println("tag: " + element.getTag());
@@ -132,7 +148,7 @@ or
     // output looks like this: "<option value=livemail.ru checked=true selected:true>@livemail.ru</option>"
 
 
-# 12. Take a screenshot
+# 14. Take a screenshot
 ### Selenium WebDriver:
     if (driver instanceof TakesScreenshot) {
       File scrFile = ((TakesScreenshot) webdriver).getScreenshotAs(OutputType.FILE);
