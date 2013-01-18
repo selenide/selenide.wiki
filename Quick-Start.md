@@ -18,7 +18,7 @@ And start writing UI Tests!
       open("/login");
       $(By.name("user.name")).setValue("johny");
       $("#submit").click();
-      waitUntil("#username", hasText("Hello, Johny!"));
+      $("#username").shouldHave(text("Hello, Johny!"));
     }
 
 You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide_1_9/test/ee/uitest/HangmanSpec.java).
