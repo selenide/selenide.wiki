@@ -6,5 +6,7 @@
 * Selenide API
   * Screenshots
   * Ajax
+* [[Code snippets|Snippets]]
+* [[Workarounds for Internet Explorer|InternetExplorer]]
 * [[Project structure|Project-structure]]
 * [[Build script|Build-script]]
