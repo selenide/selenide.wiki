@@ -185,6 +185,24 @@ For JUnit users it's even more simpler:
 ### Selenide:
     selectRadio(By.name("sex"), "woman");
 
+# 16. Reload current page
+### Selenium WebDriver:
+    webdriver.navigate().to(webdriver.getCurrentUrl());
+
+### Selenide:
+    refresh();
+
+# 17. Get the current page URL, title or source
+### Selenium WebDriver:
+    webdriver.getCurrentUrl();
+    webdriver.getTitle();
+    webdriver.getPageSource();
+
+### Selenide:
+    url();
+    title();
+    source();
+
 
 # Don't believe?
 Then try it yourself!
