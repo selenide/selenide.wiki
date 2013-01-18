@@ -29,24 +29,31 @@ Here we will provide some examples how Selenide can be used to write short and e
 
 ### Example 1: Checking the page title
 LONG way:
+
     assertEquals("EPP", getElement(By.tagName("title")).getText());
 
 SHORTER way:
+
     assertElement(By.tagName("title"), hasText("EPP"));
 
 CONCISE way:
+
     assertEquals("EPP", title());
 
 ### Example 2: Checking the number of elements
 LONG way:
+
     assertEquals(2, getElements(By.className("item")).size());
 
 CONCISE way:
+
     assertEquals(2, $$(".item").size());
 
 ### Example 3: Finding elements inside parent
 LONG way:
+
     assertThat( getElement(By.id("documentsTable")).findElement( By.tagName("tbody")).findElements( By.tagName("tr")).size(), equalTo(4));
 
 CONCISE way:
+
     assertThat($$("#documentsTable tbody tr").size(), equalTo(4));
