@@ -173,5 +173,19 @@ For JUnit users it's even more simpler:
       public ScreenShooter makeScreenshotOnFailure = ScreenShooter.failedTests();
     }
 
-# Like it?
-So, <a href="https://github.com/codeborne/selenide/wiki/Quick-Start">let's start writing concise UI Tests</a>!
+# 15. Select a radio button
+### Selenium WebDriver:
+    for (WebElement radio : driver.findElements(By.name("sex"))) {
+      if ("woman".equals(radio.getAttribute("value"))) {
+        radio.click();
+      }
+    }
+    throw new NoSuchElementException("'sex' radio field has no value 'woman'");
+
+### Selenide:
+    selectRadio(By.name("sex"), "woman");
+
+
+# Don't believe?
+Then try it yourself!
+<a href="https://github.com/codeborne/selenide/wiki/Quick-Start">Let's start writing concise UI Tests</a>!
