@@ -1,10 +1,10 @@
 How to start?
 
-Just put [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/1.8/selenide-1.8.jar) to your project.
+Just put [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/1.9/selenide-1.9.jar) to your project.
 
 For Maven, Ivy, Gradle etc., users: add the following dependency to your project:
 
-    <dependency org="com.codeborne" name="selenide" revision="1.8"/>
+    <dependency org="com.codeborne" name="selenide" revision="1.9"/>
 
 Import the following methods:
 
@@ -18,7 +18,7 @@ And start writing UI Tests!
       open("/login");
       $(By.name("user.name")).setValue("johny");
       $("#submit").click();
-      $("#username").shouldHave(text("Hello, Johny!"));
+      $(".username").shouldHave(text("Hello, Johny!"));
     }
 
-You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide_1_9/test/ee/uitest/HangmanSpec.java).
+You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide/test/ee/uitest/HangmanSpec.java).
