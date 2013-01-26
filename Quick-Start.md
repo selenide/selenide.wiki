@@ -22,3 +22,6 @@ And start writing UI Tests!
     }
 
 You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide/test/ee/uitest/HangmanSpec.java).
+
+There is also a separate project with examples of Selenide usages:
+[selenide_examples] (https://github.com/codeborne/selenide_examples)
