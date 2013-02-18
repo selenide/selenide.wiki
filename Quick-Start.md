@@ -1,15 +1,14 @@
 How to start?
 
-Just put [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/1.9/selenide-1.9.jar) to your project.
+Just put [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/1.10/selenide-1.10.jar) to your project.
 
 For Maven, Ivy, Gradle etc., users: add the following dependency to your project:
 
-    <dependency org="com.codeborne" name="selenide" revision="1.9"/>
+    <dependency org="com.codeborne" name="selenide" revision="1.10"/>
 
 Import the following methods:
 
-    import static com.codeborne.selenide.Navigation.*
-    import static com.codeborne.selenide.DOM.*
+    import static com.codeborne.selenide.Selenide.*
 
 And start writing UI Tests!
 
