@@ -1,10 +1,10 @@
 How to start?
 
-Just put [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/2.0/selenide-2.0.jar) to your project.
+Just put [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/2.1/selenide-2.1.jar) to your project.
 
 For Maven, Ivy, Gradle etc., users: add the following dependency to your project:
 
-    <dependency org="com.codeborne" name="selenide" revision="2.0"/>
+    <dependency org="com.codeborne" name="selenide" revision="2.1"/>
 
 Import the following methods:
 
