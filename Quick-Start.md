@@ -8,7 +8,7 @@ For Maven, Ivy, Gradle etc., users: add the following dependency to your project
 
 Import the following methods:
 
-    import static com.codeborne.selenide.Selenide.*
+    import static com.codeborne.selenide.Selenide.*;
 
 And start writing UI Tests!
 
