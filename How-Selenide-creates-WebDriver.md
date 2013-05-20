@@ -2,18 +2,59 @@ Selenide is basically a wrapper for Selenium WebDriver. This means that you can 
 
 ## How to get WebDriver
 Step 1:
-
 `import static com.codeborne.selenide.WebDriverRunner.getWebDriver`
 
 Step 2:
 Use method `getWebDriver` everywhere you need, e.g.:
-```
+```java
 getWebDriver().findElement(By.id("username"))
 ```
 
-
 ## Which browser Selenide uses
-todo
+By default Selenide uses Firefox web browser as it's the most simple and does not use additional installations.
+
+You can easy run Selenide with another browser by passing "browser" parameter when running tests:
+```java
+java -Dbrowser=chrome -classpath junit-rt.jar... org.junit.Runner...
+```
+
+The following values are supported:
+* firefox (default)
+* chrome (the fastest. Recommended. Needs additional chromedriver binary installation.)
+* htmlunit (headless browser)
+* ie
+* opera (slow and unstable, not recommended)
+* phantomjs (newborn headless browser)
+
+## How to run Selenide with another browser
+To run Selenide with any other web browser driver, just pass name of it's class to "browser" parameter:
+```
+java -Dbrowser=org.openqa.selenium.firefox.FirefoxDriver
+```
+
+Another option is to directly say Selenide use your desired WebDriver instance:
+```
+WebDriverRunner.setWebDriver(myWebDriver).
+```
 
 ## How to run Selenide with custom profile
-todo
+You can pass Selenide a name of factory class that creates WebDriver instance by your needs:
+```
+java -Dbrowser=com.mycompany.WebdriverFactory
+```
+
+This factory should implement method WebDriverProvider:
+```java
+  public static class CustomWebDriverProvider implements WebDriverProvider {
+    @Override
+    public WebDriver createDriver() {
+       FirefoxProfile profile = new FirefoxProfile(new File("/home/test/MozzillaProf/"));
+       profile.setAssumeUntrustedCertificateIssuer(false);
+       profile.addAdditionalPreference("general.useragent.override", "some UA string");
+
+       DesiredCapabilities capabillities = new DesiredCapabilities().firefox();
+       capabillities.setCapability(FirefoxDriver.PROFILE, profile);
+       return new FirefoxDriver(profile);
+    }
+  }
+```
