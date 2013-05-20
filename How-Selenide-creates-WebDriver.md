@@ -43,7 +43,7 @@ You can pass Selenide a name of factory class that creates WebDriver instance by
 java -Dbrowser=com.mycompany.CustomWebDriverProvider
 ```
 
-This factory should implement method WebDriverProvider:
+This factory should implement interface WebDriverProvider with method createDriver:
 ```java
   public static class CustomWebDriverProvider implements WebDriverProvider {
     @Override
