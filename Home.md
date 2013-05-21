@@ -8,5 +8,5 @@
   * Ajax
 * [[Code snippets|Snippets]]
 * [[Workarounds for Internet Explorer|InternetExplorer]]
-* [[Project structure|Project-structure]]
+* [[How Selenide creates WebDriver|How-Selenide-creates-WebDriver]]
 * [[Build script|Build-script]]
