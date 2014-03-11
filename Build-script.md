@@ -42,7 +42,6 @@ Here is an example for running UNIT-tests and UI-tests:
   </target>
 ```
 
-### Maven
 ### Gradle
 
 A build script example from [Hangman game](https://github.com/asolntsev/hangman):
