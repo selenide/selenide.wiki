@@ -47,13 +47,13 @@ This factory should implement interface WebDriverProvider with method createDriv
 ```java
   public static class CustomWebDriverProvider implements WebDriverProvider {
     @Override
-    public WebDriver createDriver(DesiredCapabilities desiredCapabilities) {
+    public WebDriver createDriver(DesiredCapabilities capabilities) {
        FirefoxProfile profile = new FirefoxProfile(new File("/home/test/MozzillaProf/"));
        profile.setAssumeUntrustedCertificateIssuer(false);
        profile.addAdditionalPreference("general.useragent.override", "some UA string");
 
-       capabillities.setCapability(FirefoxDriver.PROFILE, profile);
-       return new FirefoxDriver(profile);
+       capabilities.setCapability(FirefoxDriver.PROFILE, profile);
+       return new FirefoxDriver(capabilities);
     }
   }
 ```
