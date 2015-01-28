@@ -23,7 +23,7 @@ public void userCanLoginByUsername() {
 }
 ```
 
-You can find some Selenide usages in the example project [Hangman](https://github.com/asolntsev/hangman/blob/master/selenide/test/ee/uitest/HangmanSpec.java).
+You can find some Selenide usages in the example project [Hangman](https://github.com/selenide-examples/hangman/blob/master/test/uitest/selenide/HangmanSpec.java).
 
 There is also a separate project with examples of Selenide usages:
 [selenide-examples] (https://github.com/selenide-examples)
