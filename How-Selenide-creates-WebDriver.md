@@ -36,6 +36,7 @@ Another option is to directly say Selenide use your desired WebDriver instance:
 ```
 WebDriverRunner.setWebDriver(myWebDriver).
 ```
+In this case Selenide is not responsible for handling webdriver lifecycle and you should close and quit it manually.
 
 ## How to run Selenide with custom profile
 You can pass Selenide a name of factory class that creates WebDriver instance by your needs:
