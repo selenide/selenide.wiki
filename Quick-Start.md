@@ -6,7 +6,8 @@ For Maven users:
 
 Add these lines to file pom.xml:
 
-```<dependency>
+```
+<dependency>
     <groupId>com.codeborne</groupId>
     <artifactId>selenide</artifactId>
     <version>2.23</version>
@@ -17,7 +18,8 @@ For Ivy users:
 
 Add these lines to file ivy.xml:
 
-```<ivy-module>
+```
+<ivy-module>
   <dependencies>
     <dependency org="com.codeborne" name="selenide" rev="2.23"/>
   </dependencies>
