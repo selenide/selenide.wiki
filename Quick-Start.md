@@ -28,7 +28,8 @@ For Gradle users:
 
 Add these lines to file build.gradle:
 
-```dependencies {
+```
+dependencies {
   testCompile 'com.codeborne:selenide:2.23'
 }
 ```
