@@ -48,10 +48,9 @@ A build script example from [Hangman game](https://github.com/asolntsev/hangman)
 
 ```groovy
 dependencies {
-  testCompile 'junit:junit:4.11'
-  testCompile 'com.codeborne:selenide:2.8.1'
-  testCompile 'com.opera:operadriver:1.5'
-  testCompile group: 'com.github.detro.ghostdriver', name: 'phantomjsdriver', version: '1.1.0', transitive: false
+  testCompile 'junit:junit:4.12'
+  testCompile 'com.codeborne:selenide:2.24'
+  testCompile group: 'com.codeborne', name: 'phantomjsdriver', version: '1.2.1', transitive: false
 }
 
 test { // for running UNIT-tests
