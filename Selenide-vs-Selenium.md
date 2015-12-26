@@ -23,7 +23,7 @@ WebDriver driver = new HtmlUnitDriver(desiredCapabilities);
 ### Selenide:
 ```java
 open("/my-application/login");
-// And run tests with option -Dbrowser=htmlunit (or "chome" or "ie", default value is "firefox")
+// And run tests with option -Dbrowser=htmlunit (or "chrome" or "ie", default value is "firefox")
 ```
 
 # 2. Shutdown a browser
