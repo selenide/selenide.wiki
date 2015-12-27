@@ -1,4 +1,4 @@
-This page brings an overview of how Selenide API is simpler and concise than <a href="http://seleniumhq.org/projects/webdriver/">Selenium WebDriver</a> API.
+This page brings an overview of how Selenide API is simpler and more powerful than <a href="http://seleniumhq.org/projects/webdriver/">Selenium WebDriver</a> API.
 
 # Keynote
 Remember, this doesn't mean that Selenium WebDriver is "bad":
