@@ -15,7 +15,7 @@ By default Selenide uses Firefox web browser as it's the most simple and does no
 
 You can easy run Selenide with another browser by passing "browser" parameter when running tests:
 ```java
-java -Dbrowser=chrome -classpath junit-rt.jar... org.junit.Runner...
+java -Dselenide.browser=chrome -classpath junit-rt.jar... org.junit.Runner...
 ```
 
 The following values are supported:
@@ -29,7 +29,7 @@ The following values are supported:
 ## How to run Selenide with another browser
 To run Selenide with any other web browser driver, just pass name of it's class to "browser" parameter:
 ```
-java -Dbrowser=org.openqa.selenium.firefox.FirefoxDriver
+java -Dselenide.browser=org.openqa.selenium.firefox.FirefoxDriver
 ```
 
 Another option is to directly say Selenide use your desired WebDriver instance:
@@ -41,7 +41,7 @@ In this case Selenide is not responsible for handling webdriver lifecycle and yo
 ## How to run Selenide with custom profile
 You can pass Selenide a name of factory class that creates WebDriver instance by your needs:
 ```
-java -Dbrowser=com.mycompany.CustomWebDriverProvider
+java -Dselenide.browser=com.mycompany.CustomWebDriverProvider
 ```
 
 This factory should implement interface WebDriverProvider with method createDriver:
