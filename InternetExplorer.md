@@ -11,7 +11,7 @@ Selenide contains some workarounds for IE. It was sufficient to make IE working 
 ### To close browser after every test class:
     @AfterClass
     public static void ieRelax() {
-      if (ie()) {
+      if (isIE()) {
         closeWebDriver();
         sleep(500);
       }
@@ -20,7 +20,7 @@ Selenide contains some workarounds for IE. It was sufficient to make IE working 
 ### To clear browser cache between tests:
     @Before
     public void clearIeCache() {
-      if (ie()) {
+      if (isIE()) {
         clearBrowserCache();
       }
     }
