@@ -1,6 +1,6 @@
 How to start?
 
-Just put actual [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/3.0/selenide-3.0.jar) to your project.
+Just put actual [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/4.9.1/selenide-4.9.1.jar) to your project.
 
 For Maven users:
 
@@ -10,7 +10,7 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>com.codeborne</groupId>
     <artifactId>selenide</artifactId>
-    <version>3.0</version>
+    <version>4.9.1</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -21,7 +21,7 @@ Add these lines to file ivy.xml:
 ```
 <ivy-module>
   <dependencies>
-    <dependency org="com.codeborne" name="selenide" rev="3.0"/>
+    <dependency org="com.codeborne" name="selenide" rev="4.9.1"/>
   </dependencies>
 </ivy-module>
 ```
@@ -32,7 +32,7 @@ Add these lines to file build.gradle:
 
 ```
 dependencies {
-  testCompile 'com.codeborne:selenide:3.0'
+  testCompile 'com.codeborne:selenide:4.9.1'
 }
 ```
 
