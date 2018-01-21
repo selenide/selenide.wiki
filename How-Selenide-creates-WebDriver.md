@@ -11,7 +11,7 @@ getWebDriver().findElement(By.id("username"))
 ```
 
 ## Which browser Selenide uses
-By default Selenide uses Firefox web browser as it's the most simple and does not use additional installations.
+By default Selenide uses Firefox web browser. Also Selenide takes care about dowloading browser drivers binaries(chrome\geckodriver and etc).
 
 You can easy run Selenide with another browser by passing "browser" parameter when running tests:
 ```java
@@ -20,11 +20,12 @@ java -Dselenide.browser=chrome -classpath junit-rt.jar... org.junit.Runner...
 
 The following values are supported:
 * firefox (default)
-* chrome (the fastest. Recommended. Needs additional chromedriver binary installation.)
+* chrome (the fastest. Recommended.)
 * htmlunit (headless browser)
 * ie
 * opera (slow and unstable, not recommended)
 * phantomjs (newborn headless browser)
+* legacy_firefox (old Firefox versions lower than 47)
 
 ## How to run Selenide with another browser
 To run Selenide with any other web browser driver, just pass name of it's class to "browser" parameter:
