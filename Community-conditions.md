@@ -1,6 +1,5 @@
 # List of community created conditions
 
-* [[Moving|Moving]]
 * [Moving](#moving)
 
 ## Moving
