@@ -3,6 +3,8 @@
 * [Moving](#moving)
 
 ## Moving
+**Author:** Andrejs Kalnačs [@andrejska](https://github.com/andrejska) 
+
 **Description:** Checks that element is moving
 
 **Note:** Element should implement `Locatable`
