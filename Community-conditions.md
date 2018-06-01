@@ -5,7 +5,7 @@
 ## Moving
 **Description:** Checks that element is moving
 
-**Note:** Element should implement {@link Locatable}
+**Note:** Element should implement `Locatable`
 
 **Sample:** `$("#loginLink").should(moveAround(300))`
 
