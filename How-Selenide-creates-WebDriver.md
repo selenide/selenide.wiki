@@ -55,7 +55,12 @@ This factory should implement interface WebDriverProvider with method createDriv
        profile.addAdditionalPreference("general.useragent.override", "some UA string");
 
        capabilities.setCapability(FirefoxDriver.PROFILE, profile);
-       return new FirefoxDriver(capabilities);
+       
+       FirefoxOptions firefoxOptions = new FirefoxOptions();
+       firefoxOptions.merge(capabilities);
+
+       return new FirefoxDriver(firefoxOptions);
     }
   }
 ```
+*Note:* Line `firefoxOptions.merge(capabilities);` is extremely important. It's transfer base capabilities and pass it to custom driver instance.
