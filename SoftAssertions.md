@@ -12,7 +12,7 @@ Page with 2 elements, where 2 at invisible
 ```html
 ...
   <div id='first' style='display:none;'>First</div>
-  <div id='second'>Second</div>
+  <div id='second' style='display:none;'>Second</div>
 ...
 ```
 
