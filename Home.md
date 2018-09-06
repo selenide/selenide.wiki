@@ -10,4 +10,4 @@
 * [[Workarounds for Internet Explorer|InternetExplorer]]
 * [[How Selenide creates WebDriver|How-Selenide-creates-WebDriver]]
 * [[Build script|Build-script]]
-* [[Soft assertions|SoftAssertions]
+* [[Soft assertions|SoftAssertions]]
