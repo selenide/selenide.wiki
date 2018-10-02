@@ -37,3 +37,13 @@ public static Condition moveAround(int movePeriod) {
 
 **Code:**
 ```
+public static Condition child(final String childCssSelector, final Condition condition) {
+  return new Condition("child " + childCssSelector + " has " + condition.name) {
+    @Override
+    public boolean apply(WebElement element) {
+    SelenideElement child = $(element.findElement(By.cssSelector(childCssSelector)));
+    return child.has(condition);
+    }
+  };
+}
+```
