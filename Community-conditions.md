@@ -28,3 +28,12 @@ public static Condition moveAround(int movePeriod) {
   };
 }
 ```
+
+**Author:** Olivier Grech [@olivier-grech](https://github.com/olivier-grech) 
+
+**Description:** Check condition on child 
+
+**Sample:** `$$("#multirowTable tr")filterBy(child("td:nth-child(2)", text("Norris")));`
+
+**Code:**
+```
