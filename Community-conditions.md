@@ -1,8 +1,10 @@
 # List of community created conditions
 
 * [Moving](#moving)
+* [Child](#child)
 
 ## Moving
+
 **Author:** Andrejs Kalnačs [@andrejska](https://github.com/andrejska) 
 
 **Description:** Checks that element is moving
@@ -29,11 +31,13 @@ public static Condition moveAround(int movePeriod) {
 }
 ```
 
+## Child
+
 **Author:** Olivier Grech [@olivier-grech](https://github.com/olivier-grech) 
 
 **Description:** Check condition on child 
 
-**Sample:** `$$("#multirowTable tr")filterBy(child("td:nth-child(2)", text("Norris")));`
+**Sample:** `$$("#multirowTable tr").filterBy(child("td:nth-child(2)", text("Norris")));`
 
 **Code:**
 ```
