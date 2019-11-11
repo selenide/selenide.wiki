@@ -51,16 +51,14 @@ This factory should implement interface WebDriverProvider with method createDriv
     @Override
     public WebDriver createDriver(DesiredCapabilities capabilities) {
        FirefoxProfile profile = new FirefoxProfile(new File("/home/test/MozzillaProf/"));
-       profile.setAssumeUntrustedCertificateIssuer(false);
-       profile.addAdditionalPreference("general.useragent.override", "some UA string");
-
-       capabilities.setCapability(FirefoxDriver.PROFILE, profile);
-       
-       FirefoxOptions firefoxOptions = new FirefoxOptions();
-       firefoxOptions.merge(capabilities);
+       FirefoxOptions firefoxOptions = new FirefoxOptions()
+         .setProfile(profile)
+         .setAcceptInsecureCerts(true)
+         .addPreference("general.useragent.override", "some UA string")
+         .merge(capabilities);
 
        return new FirefoxDriver(firefoxOptions);
     }
   }
 ```
-*Note:* Line `firefoxOptions.merge(capabilities);` is extremely important. It's transfer base capabilities and pass it to custom driver instance.
+*Note:* Line `.merge(capabilities);` is extremely important. It transfers base capabilities and pass it to custom driver instance.
