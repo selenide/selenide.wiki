@@ -1,4 +1,4 @@
-# List of community created conditions
+# List of custom conditions, created by Selenide community
 
 * [Moving](#moving)
 * [Child](#child)
