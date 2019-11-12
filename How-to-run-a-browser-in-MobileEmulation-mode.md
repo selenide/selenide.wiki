@@ -21,4 +21,4 @@ Use it as
 Configuration.browser="package.MobileEmulationWebDriver";
 ```
 
-or as system property '-Dselenide.browser=package.MobileEmulationWebDriver'
+or as system property `-Dselenide.browser=package.MobileEmulationWebDriver`
