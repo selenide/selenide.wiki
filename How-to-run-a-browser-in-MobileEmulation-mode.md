@@ -5,7 +5,7 @@ public class MobileEmulationWebDriver implements WebDriverProvider {
   @Override
   public WebDriver createDriver(DesiredCapabilities capabilities) {
     Map<String, Object> mobileEmulation = new HashMap<>();
-    mobileEmulation.put("deviceName", System.getProperty("echarge.mobileEmulationBrowser"));
+    mobileEmulation.put("deviceName", "Nexus 5");
     ChromeOptions chromeOptions = new ChromeOptions();
     chromeOptions.setExperimentalOption("mobileEmulation", mobileEmulation);
     WebDriverManager.chromedriver().setup();
