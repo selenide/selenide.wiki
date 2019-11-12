@@ -23,4 +23,4 @@ Configuration.browser="package.MobileEmulationWebDriver";
 
 or pass in a system property `-Dselenide.browser=package.MobileEmulationWebDriver`
 
-Please note, that not every phone is supported as "deviceName", consult Chrome documentation site about the supported devies.
+Please note, that not every phone is supported as "deviceName", consult Chrome documentation site for supported devices.
