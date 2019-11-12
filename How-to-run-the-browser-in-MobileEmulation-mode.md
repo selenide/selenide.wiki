@@ -1,6 +1,8 @@
 Implement a WebDriverProvider:
 
 ```java
+package example;
+
 public class MobileEmulationWebDriver implements WebDriverProvider {
   @Override
   public WebDriver createDriver(DesiredCapabilities capabilities) {
@@ -18,9 +20,9 @@ public class MobileEmulationWebDriver implements WebDriverProvider {
 Use it in your test
 
 ```java
-Configuration.browser="package.MobileEmulationWebDriver";
+Configuration.browser="example.MobileEmulationWebDriver";
 ```
 
-or pass in a system property `-Dselenide.browser=package.MobileEmulationWebDriver`
+or pass in a system property `-Dselenide.browser=example.MobileEmulationWebDriver`
 
 Please note, that not every phone is supported as "deviceName", consult Chrome documentation site for supported devices.
