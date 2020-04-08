@@ -9,5 +9,6 @@
 * [[Code snippets|Snippets]]
 * [[Workarounds for Internet Explorer|InternetExplorer]]
 * [[How Selenide creates WebDriver|How-Selenide-creates-WebDriver]]
+  * [[Safari browser|Safari]]
 * [[Build script|Build-script]]
 * [[Soft assertions|SoftAssertions]]
