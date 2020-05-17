@@ -14,36 +14,35 @@ Selenide primary goals are:
 
 To achieve these goals, we have the following roadmap. These are the major areas that we will probably work on in near future. 
 
-## Organisational
+### Integrations with 3rd party libraries
+  ...to suggest new features (not available in WebDriver):
+* [CDP](https://github.com/selenide/selenide/issues/1157) (downloading files, intercepting responses, emulating geolocation etc.)
+* JSoup (analysis of HTML, fast search inside HTML)
+* Selenoid (downloading of files from container)
 
-* [Redesign of selenide.org](https://github.com/selenide/selenide/issues/1161)
-* Selenide ambassadors program (?)
-* Donations (?)
-
-## Technical hygiene
-* [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
-* Support for Java 9 modules (?)
+### Intelligence
+* IDEA checks for Selenide code
+* [Analyze DOM after test failure](https://github.com/selenide/selenide/issues/129) (find changed locator / similar elements)
 
 ## Test performance
 * [Snapshot](https://github.com/selenide/selenide/issues/1132)
 * Profiler (further development of TextReport for detecting slow WD methods, selectors etc)
 
-## Improvements
+## New areas to think about
+* Selenide+Espresso (is it really needed? What about Kaspresso etc?)
+* Test Rest API (like built-in RestAssured?)
+* Test databases (Selenide-like syntax for DB queries and checks?)
+
+## Technical hygiene
+* [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
+* Support for Java 9 modules (?)
 * Better integration with Appium
 * improve usability of proxy
 
-## Integrations with 3rd party libraries
-  ...to suggest new features (not available in WebDriver):
-* [CDP](https://github.com/selenide/selenide/issues/1157) (downloading files, intercepting responses etc.)
-* JSoup
-
-## Intelligence
-* Selenide IDEA checks
-* Analyze DOM after test failure (find changed locator / similar elements)  * see https://github.com/selenide/selenide/issues/129
-
-## New areas
-* Selenide+Espresso (?)
-* Test Rest API (like built-in RestAssured?)
+## Organisational
+* [Redesign of selenide.org](https://github.com/selenide/selenide/issues/1161)
+* Selenide ambassadors program (?)
+* Donations (?)
 
 
 # Off road
