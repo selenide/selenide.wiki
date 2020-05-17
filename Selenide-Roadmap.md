@@ -9,32 +9,32 @@ Selenide primary goals are:
 
 To achieve these goals, we have the following roadmap. These are the major areas that we will probably work on in near future. 
 
-### Integrations with 3rd party libraries
+#### Integrations with 3rd party libraries
   ...to suggest new features (not available in WebDriver):
 * [CDP](https://github.com/selenide/selenide/issues/1157) (downloading files, intercepting responses, emulating geolocation etc.)
 * JSoup (analysis of HTML, fast search inside HTML)
 * Selenoid (downloading of files from container)
 
-### Intelligence
+#### Intelligence
 * IDEA checks for Selenide code
 * [Analyze DOM after test failure](https://github.com/selenide/selenide/issues/129) (find changed locator / similar elements)
 
-## Test performance
+#### Test performance
 * [Snapshot](https://github.com/selenide/selenide/issues/1132)
 * Profiler (further development of TextReport for detecting slow WD methods, selectors etc)
 
-## New areas to think about
+#### New areas to think about
 * Selenide+Espresso (is it really needed? What about Kaspresso etc?)
 * Test Rest API (like built-in RestAssured, but executing rest requests "like from browser". Selenide-like syntax for verifying JSON/XML)
 * Test databases (Selenide-like syntax for DB queries and checks)
 
-## Technical hygiene
+#### Technical hygiene
 * [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
 * Support for Java 9 modules (?)
 * Better integration with Appium
 * improve usability of proxy
 
-## Organisational
+#### Organisational
 * [Redesign of selenide.org](https://github.com/selenide/selenide/issues/1161)
 * Selenide ambassadors program (?)
 * Donations (?)
@@ -50,6 +50,8 @@ For example, [Allure](https://docs.qameta.io/allure/#_selenide) provides seamles
 #### "Machine learning"
 I am rather skeptical about artificial intelligence.  
 I think people just write a few IFs and name it "machine learning" because it helps to sell.  
+We probably don't want to be part of this affair. :)
+I rather believe in human brain power. We focus on designing Selenide to free up test writers' brains from boring technical details. 
 
 #### Selenide on Python, JavaScript, Ruby, .NET
 There are several ports of Selenide created by our friends:
@@ -63,5 +65,7 @@ There are several ports of Selenide created by our friends:
 Currently we don't have plans to create another one.  
 Probably in a form of paid enterprise support if you really wish. 
 
+P.S. We all are humans. This roadmap is just a current vision. It can change in time.   
+NB! You can influence it. Any kinds of ideas, questions, suggestions, discussions are welcome. This is open source, you know.  
 
 Andrei Solntsev & Co
