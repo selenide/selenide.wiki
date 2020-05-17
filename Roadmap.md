@@ -68,3 +68,6 @@ There are several ports of Selenide created by our friends:
 
 Currently we don't have plans to create another one.  
 Probably in a form of paid enterprise support if you really wish. 
+
+
+Andrei Solntsev & Co
