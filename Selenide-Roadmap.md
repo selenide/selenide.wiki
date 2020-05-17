@@ -1,8 +1,3 @@
-# Selenide roadmap
-
-This page describes the main important areas where we are going to develop Selenide. 
-
-NB! This is a draft document. We will finalise it soon.
 
 ## Preface
 
@@ -30,8 +25,8 @@ To achieve these goals, we have the following roadmap. These are the major areas
 
 ## New areas to think about
 * Selenide+Espresso (is it really needed? What about Kaspresso etc?)
-* Test Rest API (like built-in RestAssured?)
-* Test databases (Selenide-like syntax for DB queries and checks?)
+* Test Rest API (like built-in RestAssured, but executing rest requests "like from browser". Selenide-like syntax for verifying JSON/XML)
+* Test databases (Selenide-like syntax for DB queries and checks)
 
 ## Technical hygiene
 * [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
@@ -43,7 +38,7 @@ To achieve these goals, we have the following roadmap. These are the major areas
 * [Redesign of selenide.org](https://github.com/selenide/selenide/issues/1161)
 * Selenide ambassadors program (?)
 * Donations (?)
-
+* CI with Windows agents (for testing Selenide in IE and Edge)
 
 # Off road
 Currently we are not planning to work on the following areas (because they don't help to achieve primary Selenide goals):
