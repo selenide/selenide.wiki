@@ -29,6 +29,8 @@ To achieve these goals, we have the following roadmap. These are the major areas
 * Test databases (Selenide-like syntax for DB queries and checks)
 
 #### Technical hygiene
+* Create a plugin system for Selenide
+* Create an infrastructure for user to provide their own plugins
 * [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
 * Support for Java 9 modules (?)
 * Better integration with Appium
