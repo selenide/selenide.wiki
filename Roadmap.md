@@ -28,6 +28,7 @@ NB! This is a draft document. We will finalise it soon.
 * JSoup
 
 ## Intelligence
+* Selenide IDEA checks
 * Analyze DOM after test failure (find changed locator / similar elements)  * see https://github.com/selenide/selenide/issues/129
 
 ## New areas
