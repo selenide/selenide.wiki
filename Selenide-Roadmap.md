@@ -40,6 +40,7 @@ To achieve these goals, we have the following roadmap. These are the major areas
 * [Redesign of selenide.org](https://github.com/selenide/selenide/issues/1161)
 * Selenide ambassadors program (?)
 * Donations (?)
+* Migrate to Github Actions (?)
 * CI with Windows agents (for testing Selenide in IE and Edge)
 
 # Off road
