@@ -59,7 +59,7 @@ I rather believe in human brain power. We focus on designing Selenide to free up
 #### Selenide on Python, JavaScript, Ruby, .NET
 There are several ports of Selenide created by our friends:
 * Python: [Selene](https://github.com/yashaka/selene)
-* JavaScript: [SeleneJS](https://github.com/automician/selenejs)
+* JavaScript: [SelenideJS](https://github.com/KnowledgeExpert/selenidejs)
 * PHP: [phpSelenide](https://github.com/razielsd/phpSelenide)
 * .NET: [NSelene](https://github.com/yashaka/NSelene)
 * .NET: [selenide-for-c-sharp](https://github.com/neooleg/selenide-for-c-sharp)
