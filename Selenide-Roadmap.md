@@ -7,7 +7,7 @@ Selenide primary goals are:
 * Fast tests
 * Effectiveness of test writers
 
-To achieve these goals, we have the following roadmap. These are the major areas that we will probably work on in near future. 
+To achieve these goals, we have the following roadmap. These are the major areas that we will probably work in the near future. 
 
 #### Integrations with 3rd party libraries
   ...to suggest new features (not available in WebDriver):
