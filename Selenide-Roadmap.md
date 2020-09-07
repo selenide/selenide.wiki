@@ -24,6 +24,7 @@ To achieve these goals, we have the following roadmap. These are the major areas
 * [Analyze DOM after test failure](https://github.com/selenide/selenide/issues/129) (find changed locator / similar elements)
 
 #### Test performance
+* Optimize performance of collections, e.g. [access by index](https://github.com/selenide/selenide/issues/1266). 
 * [Snapshot](https://github.com/selenide/selenide/issues/1132)
 * Profiler (further development of TextReport for detecting slow WD methods, selectors etc)
 
