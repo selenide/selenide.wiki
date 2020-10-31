@@ -62,16 +62,9 @@ We probably don't want to be part of this affair. :)
 I rather believe in human brain power. We focus on designing Selenide to free up test writers' brains from boring technical details. 
 
 #### Selenide on Python, JavaScript, Ruby, .NET
-There are several ports of Selenide created by our friends:
-* Python: [Selene](https://github.com/yashaka/selene)
-* JavaScript: [SelenideJS](https://github.com/KnowledgeExpert/selenidejs)
-* PHP: [phpSelenide](https://github.com/razielsd/phpSelenide)
-* .NET: [NSelene](https://github.com/yashaka/NSelene)
-* .NET: [selenide-for-c-sharp](https://github.com/neooleg/selenide-for-c-sharp)
-* .NET: [Selenious](https://vitalyzinevich.visualstudio.com/_git/Selenious)
-
+There are several [[ports of Selenide|Ports-of-Selenide]] created by our friends.
 Currently we don't have plans to create another one.  
-Probably in a form of paid enterprise support if you really wish. 
+Probably in a form of paid enterprise support if you really wish. ;)
 
 P.S. We all are humans. This roadmap is just a current vision. It can change in time.   
 NB! You can influence it. Any kinds of ideas, questions, suggestions, discussions are welcome. This is open source, you know.  
