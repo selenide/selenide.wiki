@@ -66,7 +66,8 @@ There are several [[ports of Selenide|Ports-of-Selenide]] created by our friends
 Currently we don't have plans to create another one.  
 Probably in a form of paid enterprise support if you really wish. ;)
 
-P.S. We all are humans. This roadmap is just a current vision. It can change in time.   
+## Final note
+We all are humans. This roadmap is just a current vision. It can change in time.   
 NB! You can influence it. Any kinds of ideas, questions, suggestions, discussions are welcome. This is open source, you know.  
 
 Andrei Solntsev & Co
