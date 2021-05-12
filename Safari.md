@@ -1,8 +1,19 @@
 Selenide supports running tests in Safari browser.
 
-Setup is pretty easy.
+### Setup 
+is pretty easy. Just add this line before opening a webdriver:
 
-## Way 1: one-liner
+```java
+Configuration.browser = "safari";
+```
+
+
+
+#### P.S. 
+
+Just for historical reasons, this is how you could use Safari browser when Selenide didn't support it out of the box. 
+
+##### Way 1: one-liner
 
 ```java
 Configuration.browser = “org.openqa.selenium.safari.SafariDriver";
@@ -11,7 +22,7 @@ Configuration.browser = “org.openqa.selenium.safari.SafariDriver";
 Use it if you need just a Safari browser without any custom settings.
 
 
-## Way 2: WebDriverProvider
+##### Way 2: WebDriverProvider
 
 ```
 @BeforeEach
