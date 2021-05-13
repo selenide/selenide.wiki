@@ -28,6 +28,7 @@ Such methods
     * doesn't wait for anything
     * doesn't take screenshots automatically etc.
   * we recommend using `$.shouldBe(anyCustomCondition)` instead of `assertEquals("foo", $.getBar())`. 
+  * we recommend using `$$.shouldHave(size(n))` instead of `assertEquals(n, $$.size())`.
 
 
 Still, we are open for discussions. :) 
