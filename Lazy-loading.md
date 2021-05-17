@@ -20,7 +20,7 @@ Here is few more examples that only create a wrapper object _without retrieving 
 
 ```java
   $("table").$("tr").$("td");
-  $$("tr").filter(".active").first();
+  $$("tr").filter(visible).first();
   $(".btn", 3);
 ```
 
