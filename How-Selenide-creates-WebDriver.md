@@ -25,6 +25,7 @@ The following values are supported (see actual values in [Selenide sources](http
 * `edge`
 * `ie`
 * `opera`
+* `safari`
 * `legacy_firefox` (old Firefox versions lower than 47)
 
 The following headless browsers are also supported with a little additional setup:
