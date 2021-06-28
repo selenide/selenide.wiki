@@ -18,14 +18,24 @@ You can easy run Selenide with another browser by passing "browser" parameter wh
 java -Dselenide.browser=chrome -classpath junit-rt.jar... org.junit.Runner...
 ```
 
-The following values are supported:
-* firefox (default)
-* chrome (the fastest. Recommended.)
-* htmlunit (headless browser)
-* ie
-* opera (slow and unstable, not recommended)
-* phantomjs (newborn headless browser)
-* legacy_firefox (old Firefox versions lower than 47)
+The following values are supported (see actual values in [Selenide sources](https://github.com/selenide/selenide/blob/master/src/main/java/com/codeborne/selenide/Browsers.java)):
+
+* `chrome` (default)
+* `firefox`
+* `edge`
+* `ie`
+* `opera`
+* `legacy_firefox` (old Firefox versions lower than 47)
+
+The following headless browsers are also supported with a little additional setup:
+* HtmlUnit
+  1. add a dependency `implementation 'org.seleniumhq.selenium:htmlunit-driver:2.50.0'`
+  2. Use full class name as a "browser": `System.setProperty("selenide.browser", "org.openqa.selenium.htmlunit.HtmlUnitDriver");`
+
+* PhantomJS
+  1. add a dependency `implementation 'com.codeborne:phantomjsdriver:1.4.4'`
+  2. Use full class name as a "browser": `System.setProperty("selenide.browser", "org.openqa.selenium.phantomjs.PhantomJSDriver");`
+
 
 ## How to run Selenide with another browser
 To run Selenide with any other web browser driver, just pass name of it's class to "browser" parameter:
