@@ -3,6 +3,7 @@
 * [Moving](#moving)
 * [Child](#child)
 * [ValueInAttribute](#valueInAttribute)
+* [TextOfLength](#textOfLength)
 
 ## Moving
 
@@ -75,5 +76,30 @@ public static Condition valueInAttribute(String attributeName, String value) {
     return getAttributeValue(element, attributeName).contains(value);
     }
   };
+}
+```
+
+## TextOfLength
+
+**Author:** Andrei Solntsev [@asolntsev](https://github.com/ostap-oleksyn) 
+
+**Description:** Check input text lenght
+
+**Sample:** `$("#random-username").shouldHave(new TextOfLength(42));`
+
+**Code:**
+
+```java
+private static class TextOfLength extends Condition {
+  private final int expectedLength;
+
+  public TextOfLength(int expectedLength) {
+    super("text if length " + expectedLength);
+    this.expectedLength = expectedLength;
+  }
+
+  @Override public boolean apply(@Nonnull Driver driver, @Nonnull WebElement webElement) {
+    return webElement.getText().length() == expectedLength;
+  }
 }
 ```
