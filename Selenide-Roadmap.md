@@ -9,27 +9,24 @@ Selenide primary goals are:
 
 To achieve these goals, we have the following roadmap. These are the major areas that we will probably work in the near future. 
 
-#### Selenide API improvements
-* Create a plugin system for Selenide
-* Add parameterized methods like `$.click(ClickOptions)`, `$.download(DownloadOptions)`.
 
 #### Integrations with 3rd party libraries
   ...to suggest new features (not available in WebDriver):
-* [CDP](https://github.com/selenide/selenide/issues/1157) (downloading files, intercepting responses, emulating geolocation etc.)
+* [CDP](https://github.com/selenide/selenide/issues/1157) (mock requests, intercept responses, emulate geolocation etc.)
 * JSoup (analysis of HTML, fast search inside HTML)
-* Selenoid (downloading of files from container)
+
 
 #### Intelligence
-* IDEA checks for Selenide code
 * [Analyze DOM after test failure](https://github.com/selenide/selenide/issues/129) (find changed locator / similar elements)
 
+
 #### Test performance
-* Optimize performance of collections, e.g. [access by index](https://github.com/selenide/selenide/issues/1266). 
+* Optimize performance of collections, e.g. [size check](https://github.com/selenide/selenide/issues/1244). 
 * [Snapshot](https://github.com/selenide/selenide/issues/1132)
 * Profiler (further development of TextReport for detecting slow WD methods, selectors etc)
 
 #### New areas to think about
-* Selenide + Playwright browsers (ability to use 3 major browser engines via CDP)
+* Selenide + Playwright browsers (ability to use 3 major browser engines)
 * Selenide+Espresso (is it really needed? What about Kaspresso etc?)
 * Test Rest API (like built-in RestAssured, but executing rest requests "like from browser". Selenide-like syntax for verifying JSON/XML)
 * Test databases (Selenide-like syntax for DB queries and checks)
@@ -37,16 +34,14 @@ To achieve these goals, we have the following roadmap. These are the major areas
 #### Technical hygiene
 * Create an infrastructure for user to provide their own plugins
 * [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
-* Support for Java 9 modules (?)
 * Better integration with Appium
 * improve usability of proxy
+* Support for Java 9 modules (?)
+
 
 #### Organisational
 * [Redesign of selenide.org](https://github.com/selenide/selenide/issues/1161)
-* Selenide ambassadors program (?)
-* Donations (?)
-* Migrate to Github Actions (?)
-* CI with Windows agents (for testing Selenide in IE and Edge)
+
 
 # Off road
 Currently we are not planning to work on the following areas (because they don't help to achieve primary Selenide goals):
