@@ -9,6 +9,7 @@ Selenide primary goals are:
 
 To achieve these goals, we have the following roadmap. These are the major areas that we will probably work in the near future. 
 
+See [Roadmap issues](https://github.com/selenide/selenide/labels/roadmap)
 
 #### Integrations with 3rd party libraries
   ...to suggest new features (not available in WebDriver):
