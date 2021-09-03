@@ -71,3 +71,7 @@ We all are humans. This roadmap is just a current vision. It can change in time.
 NB! You can influence it. Any kinds of ideas, questions, suggestions, discussions are welcome. This is open source, you know.  
 
 Andrei Solntsev & Co
+
+
+Archive:
+* [Roadmap 2020](https://github.com/selenide/selenide/wiki/Selenide-Roadmap-2020)
