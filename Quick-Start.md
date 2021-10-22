@@ -1,7 +1,5 @@
 How to start?
 
-Just put actual [selenide.jar](http://search.maven.org/remotecontent?filepath=com/codeborne/selenide/4.9.1/selenide-4.9.1.jar) to your project.
-
 For Maven users:
 
 Add these lines to file pom.xml:
