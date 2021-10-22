@@ -10,20 +10,9 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>com.codeborne</groupId>
     <artifactId>selenide</artifactId>
-    <version>4.9.1</version>
+    <version>5.25.0</version>
     <scope>test</scope>
 </dependency>
-```
-For Ivy users:
-
-Add these lines to file ivy.xml:
-
-```
-<ivy-module>
-  <dependencies>
-    <dependency org="com.codeborne" name="selenide" rev="4.9.1"/>
-  </dependencies>
-</ivy-module>
 ```
 
 For Gradle users:
@@ -32,7 +21,7 @@ Add these lines to file build.gradle:
 
 ```
 dependencies {
-  testCompile 'com.codeborne:selenide:4.9.1'
+  testCompile 'com.codeborne:selenide:5.25.0'
 }
 ```
 
