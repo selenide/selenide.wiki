@@ -11,7 +11,7 @@ getWebDriver().findElement(By.id("username"))
 ```
 
 ## Which browser Selenide uses
-By default Selenide uses Firefox web browser. Also Selenide takes care about dowloading browser drivers binaries(chrome\geckodriver and etc).
+By default Selenide uses Chrome web browser. Also Selenide takes care of downloading browser drivers binaries(chrome\geckodriver and etc).
 
 You can easy run Selenide with another browser by passing "browser" parameter when running tests:
 ```java
@@ -50,8 +50,35 @@ WebDriverRunner.setWebDriver(myWebDriver).
 ```
 In this case Selenide is not responsible for handling webdriver lifecycle and you should close and quit it manually.
 
-## How to run Selenide with custom profile
+
+## How to customize webdriver 
 You can pass Selenide a name of factory class that creates WebDriver instance by your needs:
+```
+java -Dselenide.browser=com.mycompany.CustomWebDriverFactory
+```
+
+This factory should implement interface `com.codeborne.selenide.webdriver.DriverFactory` and override one of its protected methods (`create`, `createDriverService`, `createCapabilities`, `setupPreferences`, `setupDownloadsFolder` etc.). 
+It's probably a good idea to override one of Selenide built-in classes like `ChromeDriverFactory`, `FirefoxDriverFactory` etc.
+
+For example:
+```java
+  public static class CustomWebDriverFactory extends ChromeDriverFactory {
+    @Override
+    @CheckReturnValue
+    @Nonnull
+    protected List<String> createChromeArguments(Config config, Browser browser) {
+      return asList("--proxy-bypass-list=<-loopback>", "--no-sandbox", "--disable-3d-apis");
+    }
+  }
+```
+
+See [Selenide tests](https://github.com/selenide/selenide/blob/master/statics/src/test/java/integration/ChromeProfileByFactoryTest.java) for example. 
+
+
+## [OLD] How to run Selenide with custom profile
+This is an older way for customizing the webdriver. 
+
+You can pass Selenide a name of "webdriver provider" class that creates WebDriver instance by your needs:
 ```
 java -Dselenide.browser=com.mycompany.CustomWebDriverProvider
 ```
