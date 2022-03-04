@@ -46,6 +46,9 @@ public class Tests {
   }
 }
 ```
+
+  * Don't forget to use dependency `"com.codeborne:selenide-testng"` instead of just `"com.codeborne:selenide"` to use TestNG-specific classes.
+
 2. Using JUnit4 just describe rule inside test class:
 ```java
 public class Tests {
@@ -62,6 +65,10 @@ public class Tests {
   }
 }
 ```
+
+  * Don't forget to use dependency `"com.codeborne:selenide-junit4"` instead of just `"com.codeborne:selenide"` to use JUnit4-specific classes.
+
+
 3. Using JUnit5 extend test class:
 ```java
 @ExtendWith({SoftAssertsExtension.class})
@@ -92,6 +99,9 @@ class Tests {
   }
 }
 ```
+
+  * You can use the old good dependency `"com.codeborne:selenide"` because it contains JUnit5-specific classes.
+
 
 ### _Without_ soft assertions you will get report:
 ```java
