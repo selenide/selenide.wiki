@@ -21,14 +21,14 @@
 public static Condition moveAround(int movePeriod) {
   return new Condition("moveAround") {
     @Override
-    public boolean apply(WebElement element) {
+    public CheckResult check(WebElement element) {
       if (!(element instanceof Locatable)) {
         throw new RuntimeException("Provided WebElement is not Locatable, cannot understand if it moving or not");
       }
       Point initialLocation = ((Locatable) element).getCoordinates().inViewPort();
       Selenide.sleep(movePeriod);
       Point finalLocation = ((Locatable) element).getCoordinates().inViewPort();
-      return !initialLocation.equals(finalLocation);
+      return new CheckResult(!initialLocation.equals(finalLocation), null);
     }
   };
 }
@@ -48,9 +48,9 @@ public static Condition moveAround(int movePeriod) {
 public static Condition child(final String childCssSelector, final Condition condition) {
   return new Condition("child " + childCssSelector + " has " + condition.name) {
     @Override
-    public boolean apply(WebElement element) {
-    SelenideElement child = $(element.findElement(By.cssSelector(childCssSelector)));
-    return child.has(condition);
+    public CheckResult check(WebElement element) {
+      SelenideElement child = $(element.findElement(By.cssSelector(childCssSelector)));
+      return new CheckResult(child.has(condition), null);
     }
   };
 }
@@ -72,8 +72,9 @@ public static Condition child(final String childCssSelector, final Condition con
 public static Condition valueInAttribute(String attributeName, String value) {
   return new Condition(String.format("value '%s' in attribute '%s'", value, attributeName)) {
     @Override
-    public boolean apply(Driver driver, WebElement element) {
-    return getAttributeValue(element, attributeName).contains(value);
+    public CheckResult check(Driver driver, WebElement element) {
+      String attributeValue = getAttributeValue(element, attributeName);
+      return new CheckResult(attributeValue.contains(value), attributeValue);
     }
   };
 }
@@ -81,7 +82,7 @@ public static Condition valueInAttribute(String attributeName, String value) {
 
 ## TextOfLength
 
-**Author:** Andrei Solntsev [@asolntsev](https://github.com/ostap-oleksyn) 
+**Author:** Andrei Solntsev [@asolntsev](https://github.com/asolntsev) 
 
 **Description:** Check input text lenght
 
@@ -98,8 +99,9 @@ private static class TextOfLength extends Condition {
     this.expectedLength = expectedLength;
   }
 
-  @Override public boolean apply(@Nonnull Driver driver, @Nonnull WebElement webElement) {
-    return webElement.getText().length() == expectedLength;
+  @Override public CheckResult check(Driver driver, WebElement webElement) {
+    String text = webElement.getText();
+    return new CheckResult(text.length() == expectedLength, text);
   }
 }
 ```
