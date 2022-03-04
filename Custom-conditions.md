@@ -46,7 +46,7 @@ public static Condition moveAround(int movePeriod) {
 
 ```java
 public static Condition child(final String childCssSelector, final Condition condition) {
-  return new Condition("child " + childCssSelector + " has " + condition.name) {
+  return new Condition("child " + childCssSelector + " has " + condition.getName()) {
     @Override
     public CheckResult check(Driver driver, WebElement element) {
       SelenideElement child = $(element.findElement(By.cssSelector(childCssSelector)));
