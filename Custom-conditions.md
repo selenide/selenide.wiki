@@ -21,7 +21,7 @@
 public static Condition moveAround(int movePeriod) {
   return new Condition("moveAround") {
     @Override
-    public CheckResult check(WebElement element) {
+    public CheckResult check(Driver driver, WebElement element) {
       if (!(element instanceof Locatable)) {
         throw new RuntimeException("Provided WebElement is not Locatable, cannot understand if it moving or not");
       }
@@ -48,7 +48,7 @@ public static Condition moveAround(int movePeriod) {
 public static Condition child(final String childCssSelector, final Condition condition) {
   return new Condition("child " + childCssSelector + " has " + condition.name) {
     @Override
-    public CheckResult check(WebElement element) {
+    public CheckResult check(Driver driver, WebElement element) {
       SelenideElement child = $(element.findElement(By.cssSelector(childCssSelector)));
       return new CheckResult(child.has(condition), null);
     }
@@ -99,7 +99,8 @@ private static class TextOfLength extends Condition {
     this.expectedLength = expectedLength;
   }
 
-  @Override public CheckResult check(Driver driver, WebElement webElement) {
+  @Override 
+  public CheckResult check(Driver driver, WebElement webElement) {
     String text = webElement.getText();
     return new CheckResult(text.length() == expectedLength, text);
   }
