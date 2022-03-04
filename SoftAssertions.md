@@ -32,7 +32,7 @@ In normal way test fail on a first row because first item is not visible and sec
 But if you want to verify both items you can use Selenide soft assets.
 In this case Selenide will perform condition verification and then click on both of the items and it some item unavailable for some reason it will generate errors for each fail after test end.
 
-1. Using TestNG just register listener bypass annotation for test class:
+#### 1. Using TestNG just register listener bypass annotation for test class:
 ```java
 @Listeners({ SoftAsserts.class})
 public class Tests {
@@ -49,7 +49,7 @@ public class Tests {
 
   * Don't forget to use dependency `"com.codeborne:selenide-testng"` instead of just `"com.codeborne:selenide"` to use TestNG-specific classes.
 
-2. Using JUnit4 just describe rule inside test class:
+#### 2. Using JUnit4 just describe rule inside test class:
 ```java
 public class Tests {
   @Rule 
@@ -69,7 +69,7 @@ public class Tests {
   * Don't forget to use dependency `"com.codeborne:selenide-junit4"` instead of just `"com.codeborne:selenide"` to use JUnit4-specific classes.
 
 
-3. Using JUnit5 extend test class:
+#### 3. Using JUnit5 extend test class:
 ```java
 @ExtendWith({SoftAssertsExtension.class})
 class Tests {
