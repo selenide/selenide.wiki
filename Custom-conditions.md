@@ -87,23 +87,19 @@ public static Condition valueInAttribute(String attributeName, String value) {
 
 **Description:** Check input text lenght
 
-**Sample:** `$("#random-username").shouldHave(new TextOfLength(42));`
+**Sample:** `$("#random-username").shouldHave(textOfLength(42));`
 
 **Code:**
 
 ```java
-private static class TextOfLength extends Condition {
-  private final int expectedLength;
-
-  public TextOfLength(int expectedLength) {
-    super("text if length " + expectedLength);
-    this.expectedLength = expectedLength;
+  public static Condition textOfLength(int expectedLength) {
+    return new Condition("text of length " + expectedLength) {
+      @Nonnull
+      @Override
+      public CheckResult check(Driver driver, WebElement webElement) {
+        String text = webElement.getText();
+        return new CheckResult(text.length() == expectedLength, text);
+      }
+    };
   }
-
-  @Override 
-  public CheckResult check(Driver driver, WebElement webElement) {
-    String text = webElement.getText();
-    return new CheckResult(text.length() == expectedLength, text);
-  }
-}
 ```
