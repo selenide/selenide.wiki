@@ -45,15 +45,16 @@ public static Condition moveAround(int movePeriod) {
 **Code:**
 
 ```java
-public static Condition child(final String childCssSelector, final Condition condition) {
-  return new Condition("child " + childCssSelector + " has " + condition.getName()) {
-    @Override
-    public CheckResult check(Driver driver, WebElement element) {
-      SelenideElement child = $(element.findElement(By.cssSelector(childCssSelector)));
-      return new CheckResult(child.has(condition), null);
-    }
-  };
-}
+  public static Condition child(final String childCssSelector, final Condition condition) {
+    return new Condition("child " + childCssSelector + " with " + condition.getName()) {
+      @Nonnull
+      @Override
+      public CheckResult check(Driver driver, WebElement element) {
+        WebElement child = element.findElement(By.cssSelector(childCssSelector));
+        return condition.check(driver, child);
+      }
+    };
+  }
 ```
 
 ## ValueInAttribute
