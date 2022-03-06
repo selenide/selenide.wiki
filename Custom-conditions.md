@@ -5,6 +5,8 @@
 * [ValueInAttribute](#valueInAttribute)
 * [TextOfLength](#textOfLength)
 
+NB! These conditions can be found in [Selenide tests](https://github.com/selenide/selenide/tree/master/src/test/java/integration/customconditions).
+
 ## Moving
 
 **Author:** Andrejs Kalnačs [@andrejska](https://github.com/andrejska) 
@@ -18,20 +20,21 @@
 **Code:**
 
 ```java
-public static Condition moveAround(int movePeriod) {
-  return new Condition("moveAround") {
-    @Override
-    public CheckResult check(Driver driver, WebElement element) {
-      if (!(element instanceof Locatable)) {
-        throw new RuntimeException("Provided WebElement is not Locatable, cannot understand if it moving or not");
+  public static Condition moveAround(int movePeriodMs) {
+    return new Condition("moveAround") {
+      @Nonnull
+      @Override
+      public CheckResult check(Driver driver, WebElement element) {
+        if (!(element instanceof Locatable)) {
+          throw new RuntimeException("Provided WebElement is not Locatable, cannot understand if it moving or not");
+        }
+        Point initialLocation = ((Locatable) element).getCoordinates().inViewPort();
+        sleepAtLeast(movePeriodMs);
+        Point finalLocation = ((Locatable) element).getCoordinates().inViewPort();
+        return new CheckResult(!initialLocation.equals(finalLocation), "Location: " + finalLocation);
       }
-      Point initialLocation = ((Locatable) element).getCoordinates().inViewPort();
-      Selenide.sleep(movePeriod);
-      Point finalLocation = ((Locatable) element).getCoordinates().inViewPort();
-      return new CheckResult(!initialLocation.equals(finalLocation), null);
-    }
-  };
-}
+    };
+  }
 ```
 
 ## Child
@@ -70,22 +73,24 @@ public static Condition moveAround(int movePeriod) {
 **Code:**
 
 ```java
-public static Condition valueInAttribute(String attributeName, String value) {
-  return new Condition(String.format("value '%s' in attribute '%s'", value, attributeName)) {
-    @Override
-    public CheckResult check(Driver driver, WebElement element) {
-      String attributeValue = getAttributeValue(element, attributeName);
-      return new CheckResult(attributeValue.contains(value), attributeValue);
-    }
-  };
-}
+  public static Condition valueInAttribute(String attributeName, String value) {
+    return new Condition(String.format("value '%s' in attribute '%s'", value, attributeName)) {
+      @Override
+      @Nonnull
+      public CheckResult check(Driver driver, WebElement element) {
+        String attr = element.getAttribute(attributeName);
+        String attributeValue = attr == null ? "" : attr;
+        return new CheckResult(attributeValue.contains(value), attributeValue);
+      }
+    };
+  }
 ```
 
 ## TextOfLength
 
 **Author:** Andrei Solntsev [@asolntsev](https://github.com/asolntsev) 
 
-**Description:** Check input text lenght
+**Description:** Check input text length
 
 **Sample:** `$("#random-username").shouldHave(textOfLength(42));`
 
@@ -98,7 +103,7 @@ public static Condition valueInAttribute(String attributeName, String value) {
       @Override
       public CheckResult check(Driver driver, WebElement webElement) {
         String text = webElement.getText();
-        return new CheckResult(text.length() == expectedLength, text);
+        return new CheckResult(text.length() == expectedLength, "length(\"" + text + "\") = " + text.length());
       }
     };
   }
