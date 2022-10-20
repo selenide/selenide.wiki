@@ -24,17 +24,15 @@ The following values are supported (see actual values in [Selenide sources](http
 * `firefox`
 * `edge`
 * `ie`
-* `opera`
 * `safari`
-* `legacy_firefox` (old Firefox versions lower than 47)
 
 The following headless browsers are also supported with a little additional setup:
 * HtmlUnit
-  1. add a dependency `implementation 'org.seleniumhq.selenium:htmlunit-driver:2.50.0'`
+  1. add a dependency `implementation 'org.seleniumhq.selenium:htmlunit-driver:4.5.0'`
   2. Use full class name as a "browser": `System.setProperty("selenide.browser", "org.openqa.selenium.htmlunit.HtmlUnitDriver");`
 
 * PhantomJS
-  1. add a dependency `implementation 'com.codeborne:phantomjsdriver:1.4.4'`
+  1. add a dependency `implementation 'com.codeborne:phantomjsdriver:1.5.0'`
   2. Use full class name as a "browser": `System.setProperty("selenide.browser", "org.openqa.selenium.phantomjs.PhantomJSDriver");`
 
 
