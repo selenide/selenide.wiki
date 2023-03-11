@@ -5,7 +5,7 @@
 The easiest solution would be to add one line to your `build.gradle`:
 
 ```
-testRuntimeOnly 'org.slf4j:slf4j-simple:1.7.30'
+testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.6'
 ```
 
 ##### For Maven users:
@@ -16,7 +16,7 @@ Add this block to `pom.xml`:
 <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-simple</artifactId>
-    <version>1.7.30</version>
+    <version>2.0.6</version>
     <scope>test</scope>
 </dependency>
 ```
