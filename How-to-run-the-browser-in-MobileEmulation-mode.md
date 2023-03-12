@@ -1,4 +1,12 @@
-Implement a WebDriverProvider:
+Before opening a browser, 
+
+set system property `chromeoptions.mobileEmulation` to, say, `deviceName=Nexus 5`. 
+
+See https://selenide.org/2019/11/29/selenide-5.5.1/
+
+
+
+P.S. An **old way** before Selenide 5.5.1 was to implement a WebDriverProvider:
 
 ```java
 package example;
