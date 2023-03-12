@@ -4,11 +4,11 @@ For Maven users:
 
 Add these lines to file pom.xml:
 
-```
+```xml
 <dependency>
     <groupId>com.codeborne</groupId>
     <artifactId>selenide</artifactId>
-    <version>5.25.0</version>
+    <version>6.12.2</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -17,9 +17,9 @@ For Gradle users:
 
 Add these lines to file build.gradle:
 
-```
+```groovy
 dependencies {
-  testCompile 'com.codeborne:selenide:5.25.0'
+  testImplementation 'com.codeborne:selenide:6.12.2'
 }
 ```
 
@@ -39,7 +39,7 @@ public void userCanLoginByUsername() {
 }
 ```
 
-You can find some Selenide usages in the example project [Hangman](https://github.com/selenide-examples/hangman/blob/master/test/uitest/selenide/HangmanSpec.java).
+You can find some Selenide usages in the example project [Hangman](https://github.com/selenide-examples/hangman/blob/main/test/uitest/selenide/HangmanSpec.java).
 
 There is also a separate project with examples of Selenide usages:
 [selenide-examples] (https://github.com/selenide-examples)
