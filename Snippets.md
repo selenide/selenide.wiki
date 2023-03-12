@@ -1,79 +1,66 @@
 ### Wait for an event
 ```java
-    $(".username").shouldHave(text("John"));
+  $(".username").shouldHave(text("John"));
 ```
 All "should"- methods automatically wait until web element appears and gets given property (text in this example). Timeout is 4 seconds by default.
 
 ### Wait for an event with a timeout (longer than default):
 ```java
-    $("#username").waitUntil(hasText("Hello, Johny!"), 8000);
+  $("#username").shouldHave(text("Hello, Johny!"), Duration.ofSeconds(8));
 ```
 
-> Note that you need "waitUntil" methods in rare specific cases - when you definitely know that this is a long-lasting query, and event is designed to happen after a pause (longer than default 4 seconds).
+> Note that you need these overloaded `should*` methods in rare specific cases - when you definitely know that this is a long-lasting query, and event is designed to happen after a pause (longer than default 4 seconds).
 
 ### Get list of matched elements
 ```java
-    $$("#paymentScheduleTable tr")
+  $$("#paymentScheduleTable tr").shouldHave(size(12));
 ```
 
 ### Get element by index
 ```java
-    $("#paymentScheduleTable tr", 5)
+  $("#paymentScheduleTable tr", 5).shouldHave(text("42.00 USD"));
 ```
 
 ### Clear browser cache
 ```java
-    clearBrowserCache();
-```
-
-### Hamcrest-style checks
-```java
-    assertThat($("#insuranceDetailsHeader").getText(), equalTo("Страховые полисы"));
-    assertThat($$("#paymentScheduleTable tr").size(), equalTo(7));
+  clearBrowserCache();
 ```
 
 # Concise API
 Here we will provide some examples how Selenide can be used to write short and expressive UI tests.
 
 ### Example 1: Checking the page title
-LONG way:
 ```java
-    assertEquals("EPP", getElement(By.tagName("title")).getText());
+import static com.codeborne.selenide.Selenide.webdriver;
+import static com.codeborne.selenide.WebDriverConditions.*;
+
+webdriver().shouldHave(url("https://auth.google.com"));
+webdriver().shouldHave(url("https://mastercard.ee"), Duration.ofSeconds(42));
+webdriver().shouldNotHave(url("http://yandex.ru");
+webdriver().shouldNotHave(urlStartingWith("ftp://"));
+webdriver().shouldHave(currentFrameUrl(baseUrl + "/login.html"));
+webdriver().shouldHave(currentFrameUrlStartingWith(baseUrl + "/logout.html"));
 ```
 
-SHORTER way:
-```java
-    assertElement(By.tagName("title"), hasText("EPP"));
-```
-
-CONCISE way:
-```java
-    assertEquals("EPP", title());
-```
 ### Example 2: Checking the number of elements
-LONG way:
+
 ```java
-    assertEquals(2, getElements(By.className("item")).size());
+  $$(".item").shouldHave(size(2));
 ```
 
-BETTER way:
+For comparison, Selenium way:
 ```java
-    assertEquals(2, $$(".item").size());
-```
-
-BEST way:
-```java
-    $$(".item").shouldHave(size(2));
+  assertEquals(2, getElements(By.className("item")).size());
 ```
 
 
 ### Example 3: Finding elements inside parent
-LONG way:
+
 ```java
-    assertThat( getElement(By.id("documentsTable")).findElement( By.tagName("tbody")).findElements( By.tagName("tr")).size(), equalTo(4));
+  $("#documentsTable", 2).findAll("tbody tr").shouldHave(size(4));
 ```
 
-CONCISE way:
+For comparison, Selenium way:
 ```java
-    $("#documentsTable", 2).findAll("tbody tr").shouldHave(size(4));
+  assertThat( getElement(By.id("documentsTable")).findElement( By.tagName("tbody")).findElements( By.tagName("tr")).size(), equalTo(4));
 ```
