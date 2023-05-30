@@ -8,7 +8,7 @@ Add these lines to file pom.xml:
 <dependency>
     <groupId>com.codeborne</groupId>
     <artifactId>selenide</artifactId>
-    <version>6.13.1</version>
+    <version>6.15.0</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -19,7 +19,7 @@ Add these lines to file build.gradle:
 
 ```groovy
 dependencies {
-  testImplementation 'com.codeborne:selenide:6.13.1'
+  testImplementation 'com.codeborne:selenide:6.15.0'
 }
 ```
 
