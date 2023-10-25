@@ -5,6 +5,7 @@
 * [[Selenide vs Selenium|Selenide-vs-Selenium]]
 * [[Code snippets|Snippets]]
 * [[Custom conditions|Custom-conditions]]
+* [[Customer collection conditions|Custom-collection-conditions]]
 * [[How Selenide creates WebDriver|How-Selenide-creates-WebDriver]]
   * [[Safari browser|Safari]]
 * [[Build script|Build-script]]
