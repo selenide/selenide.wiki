@@ -1,7 +1,7 @@
 To create a custom collection condition, you need to inherit class `com.codeborne.selenide.CollectionCondition`.
 
 ```java
-class AllTextsStartingWith extends CollectionCondition {
+class AllTextsStartingWith extends WebElementsCondition {
   @Nonnull
   @CheckReturnValue
   @Override
