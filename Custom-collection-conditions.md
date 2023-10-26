@@ -4,6 +4,7 @@ To create a custom collection condition, you need to inherit class `com.codeborn
 class AllTextsStartingWith extends CollectionCondition {
   @Nonnull
   @CheckReturnValue
+  @Override
   public CheckResult check(Driver driver, List<WebElement> elements) {
     Object actualValue = // TODO Your logic here;
     boolean passed = // TODO Your logic here;
@@ -11,8 +12,8 @@ class AllTextsStartingWith extends CollectionCondition {
   }
 
   @Override
-  public void fail(CollectionSource collection, CheckResult lastCheckResult, @Nullable Exception cause, long timeoutMs) {
-    throw new AssertionError("TODO", lastCheckResult.getActualValue(), collection, explanation);
+  public String errorMessage() {
+    return "Texts not starting with prefix " + prefix; // TODO your message here
   }
 }
 ```
