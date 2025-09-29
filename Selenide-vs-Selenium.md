@@ -5,7 +5,7 @@ Remember, this doesn't mean that Selenium WebDriver is "bad":
 * Selenium WebDriver just has lower-level API which is suitable for wider range of tasks. 
 * Selenide API is higher-level, but it was designed specifically for UI- and Acceptance testing. 
 
-<img src="http://codeborne.github.com/selenide/images/selenide-logo-100x100.png" align="left"/>
+<img src="https://selenide.org/images/selenide-logo-100x100.png" align="left"/>
 Though <a href="http://seleniumhq.org/projects/webdriver/">Selenium WebDriver</a> is a great library for operating web browser, it's API is too low-level. Developer needs to write some boilerplate code to create/shutdown webdriver, to search radio buttons, to wait for javascript interactions etc. With Selenide You don't need to operate with Selenium WebDriver directly, don't need to wait for ajax requests etc. 
 
 So, let's compare how to do primitive actions with both libraries. Probably the most tasty feature is the  <a href="#ajax-support">Ajax support</a>.
