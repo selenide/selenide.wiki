@@ -1,4 +1,4 @@
-# Welcome to the selenide wiki!
+# Welcome to the Selenide wiki!
 
 ## Chapters
 * [[Quick Start|Quick-Start]]
@@ -12,7 +12,5 @@
 * [[Soft assertions|SoftAssertions]]
 * [[Ports of Selenide|Ports-of-Selenide]]
 * [[Selenide Roadmap|Selenide-Roadmap]]
-
-## The details for the Diablo
 * [[Lazy loading|Lazy-loading]]
 * [[Do not use getters in tests|Do-not-use-getters-in-tests]]
