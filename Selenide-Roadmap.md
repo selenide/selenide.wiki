@@ -11,9 +11,18 @@ To achieve these goals, we have the following roadmap. These are the major areas
 
 See [Roadmap issues](https://github.com/selenide/selenide/labels/roadmap)
 
+
+#### AI
+* Welcome using AI for Selenide, and Selenide for AI.
+* Create Selenide MCP server 
+
+
 #### Integrations with 3rd party libraries
   ...to suggest new features (not available in WebDriver):
 * [CDP](https://github.com/selenide/selenide/issues/1157) (mock requests, intercept responses, emulate geolocation etc.)
+* BiDi
+* DevTools
+* Proxy
 * JSoup (analysis of HTML, fast search inside HTML)
 
 
@@ -31,13 +40,6 @@ See [Roadmap issues](https://github.com/selenide/selenide/labels/roadmap)
 * Selenide+Espresso (is it really needed? What about Kaspresso etc?)
 * Test Rest API (like built-in RestAssured, but executing rest requests "like from browser". Selenide-like syntax for verifying JSON/XML)
 * Test databases (Selenide-like syntax for DB queries and checks)
-
-#### Technical hygiene
-* Create an infrastructure for user to provide their own plugins
-* [Upgrade to Selenium 4](https://github.com/selenide/selenide/issues/1162)
-* Better integration with Appium
-* improve usability of proxy
-* Support for Java 9 modules (?)
 
 
 #### Organisational
